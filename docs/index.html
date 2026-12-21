@@ -3,91 +3,128 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HyperFractal-Atlas — Hyperbolic-Spectral Embeddings & Verified Reasoning</title>
+  <title>HyperFractal-Atlas — Hyperbolic Geometry for Verified AI Memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <div class="page">
+    <header class="masthead">
       <div>
-        <div class="badge">IRYS Prove &amp; Build · Intelligence = Geometry</div>
         <h1>HyperFractal-Atlas</h1>
-        <p class="subtitle">
-          Constant-negative-curvature Poincaré-ball embeddings, discrete Ollivier–Ricci &amp; Gromov δ curvature diagnostics,
-          zero-label spectral Fiedler hierarchy recovery, Split Conformal Prediction abstention, and SHA-256 byte-verified stateful provenance.
+        <p class="lead">
+          An experimental study replacing high-dimensional flat Euclidean embeddings with constant-negative-curvature Poincaré geometry, spectral hierarchy recovery, conformal abstention, and SHA-256 byte-verified provenance.
         </p>
       </div>
-      <div class="header-links">
-        <a class="btn" href="https://github.com/hrlpavan/hyperfractal-atlas" target="_blank" rel="noreferrer">GitHub Repo</a>
-        <a class="btn" href="https://github.com/hrlpavan/hyperfractal-atlas/blob/main/PAPER.md" target="_blank" rel="noreferrer">Math Paper</a>
-      </div>
+      <nav class="masthead-nav" aria-label="Primary links">
+        <a href="https://github.com/hrlpavan/hyperfractal-atlas" target="_blank" rel="noreferrer">GitHub repository</a>
+        <a href="https://github.com/hrlpavan/hyperfractal-atlas/blob/main/PAPER.md" target="_blank" rel="noreferrer">Mathematical paper</a>
+      </nav>
     </header>
 
-    <section class="kpis" id="kpiStrip"></section>
+    <main>
+      <!-- Hero Spread: Interactive Poincaré Plate + quiet margin rail -->
+      <section class="hero-spread" aria-label="Interactive Poincaré disk">
+        <figure class="plate">
+          <div class="plate-head">
+            <figcaption class="figure-title">Figure 1. Poincaré disk embedding (c = 1.0, N = 40)</figcaption>
+            <div class="mode-switch" id="methodTabs" role="tablist" aria-label="Embedding geometry"></div>
+          </div>
+          <div class="canvas-frame">
+            <canvas id="poincareCanvas" aria-label="Interactive Poincaré disk graph"></canvas>
+          </div>
+          <div class="plate-caption">
+            <span class="readout" id="diskInspector">Hover any node to inspect coordinates and conformal factor, or click two nodes to measure exact geodesic distance.</span>
+            <button type="button" class="clear-btn" id="clearSelection" hidden>Clear measurement</button>
+          </div>
+        </figure>
 
-    <section class="grid-2">
-      <div class="card">
-        <h2>Interactive Poincaré Disk B²_c</h2>
-        <p class="desc">
-          Real orthogonal hyperbolic geodesic arcs (c = 1.0). Switch embedding geometries below, hover nodes for conformal factors, or <strong>click any two nodes</strong> to measure exact Möbius geodesic distance d_c(u, v).
-        </p>
-        <div class="tabs" id="methodTabs"></div>
-        <div class="disk-wrap">
-          <canvas id="poincareCanvas" width="520" height="520"></canvas>
-          <div class="inspector" id="diskInspector">Hover a node or click two nodes to compute exact Poincaré geodesic distance d_c(u, v).</div>
+        <aside class="rail">
+          <div class="rail-block">
+            <h2>Summary findings</h2>
+            <div class="stat-list" id="kpiStrip"></div>
+          </div>
+
+          <div class="rail-block">
+            <h2>Curvature auto-classifier</h2>
+            <p>Computes Gromov four-point <em>δ</em>, Sinkhorn 1-Wasserstein Ollivier–Ricci curvature <em>κ</em>, and the normalized Laplacian Fiedler value <em>λ₂</em> before training begins.</p>
+            <div class="classifier-list" id="topoGrid" style="margin-top: 10px;"></div>
+          </div>
+
+          <div class="rail-block">
+            <h2>Governing equations</h2>
+            <div class="formula-list">
+              <div><em>d<sub>c</sub></em>(<em>u</em>, <em>v</em>) = (2/√<em>c</em>) artanh(√<em>c</em> ‖(−<em>u</em>) ⊕<sub><em>c</em></sub> <em>v</em>‖)</div>
+              <div><em>λ<sub>x</sub><sup>c</sup></em> = 2 / (1 − <em>c</em>‖<em>x</em>‖²), &nbsp; <em>g<sub>R</sub></em> = (<em>λ<sub>x</sub><sup>c</sup></em>)<sup>−2</sup> <em>g<sub>E</sub></em></div>
+              <div><em>κ</em>(<em>x</em>, <em>y</em>) = 1 − <em>W</em><sub>1</sub>(<em>m<sub>x</sub></em>, <em>m<sub>y</sub></em>) / <em>d</em>(<em>x</em>, <em>y</em>)</div>
+              <div><em>P</em>(<em>d<sub>c</sub></em>(<em>Q</em>, anchor) ≤ <em>q̂</em>) ≥ 1 − <em>α</em></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Figure 2: Booktabs Ablation Table -->
+      <section class="section" aria-labelledby="ablation-heading">
+        <div class="section-header">
+          <h2 id="ablation-heading">Five-way causal ablation</h2>
+          <p>
+            Measured on a balanced 3-ary tree of depth 3 (<em>N</em> = 40, <em>d</em> = 2) across five random seeds. Intervals show 95% non-parametric percentile bootstrap bounds. Exact two-sided paired sign-flip tests give <em>p</em> = 0.0625 (5/5 seeds monotonic, the exact minimum for <em>n</em> = 5) for Hyperbolic Fractal over both Flat Euclidean and Euclidean Fractal on distortion and MAP.
+          </p>
         </div>
-      </div>
-
-      <div class="card">
-        <h2>Discrete Curvature Auto-Classifier</h2>
-        <p class="desc">
-          Gromov 4-point δ-hyperbolicity + Ollivier–Ricci curvature κ (via Sinkhorn 1-Wasserstein OT) + Cheeger bound h(G) ≤ √(2λ₂) automatically selects the manifold before training.
-        </p>
-        <div class="topo-grid" id="topoGrid"></div>
-
-        <h2 style="margin-top: 8px;">5-Way Causal Ablation (MAP ↑)</h2>
-        <p class="desc">d = 2, N = 40 (3-ary depth-3 tree), 5 seeds. Exact paired sign-flip p = 0.0625 (5/5 seeds) vs flat &amp; Euclidean fractal.</p>
-        <div class="bar-chart" id="mapBars"></div>
-
-        <h2 style="margin-top: 18px;">Core Manifold Equations</h2>
-        <div class="math-box">
-          d_c(u, v) = (2/√c) · artanh(√c · ‖(-u) ⊕_c v‖)<br/>
-          λ_x^c = 2 / (1 - c‖x‖²),&nbsp;&nbsp; g_R = (λ_x^c)^{-2} g_E<br/>
-          κ(x, y) = 1 - W₁(m_x, m_y) / d(x, y)<br/>
-          P(d_c(Q, anchor) ≤ q̂) ≥ 1 - α&nbsp;&nbsp; (finite-sample conformal)
+        <div class="table-wrap">
+          <table id="ablationTable"></table>
         </div>
-      </div>
-    </section>
+        <p class="note-line">
+          All figures load directly from <code>docs/data.json</code>, generated deterministically by <code>python3 benchmarks/run_benchmarks.py</code>.
+        </p>
+      </section>
 
-    <section class="card" style="margin-top: 18px;">
-      <h2>Verified 5-Way Ablation Table (with 95% Bootstrap CIs)</h2>
-      <p class="desc">All metrics generated deterministically by <code>python3 benchmarks/run_benchmarks.py</code> (zero fabricated numbers).</p>
-      <div style="overflow-x:auto;">
-        <table id="ablationTable"></table>
-      </div>
-    </section>
+      <!-- Figure 3: Dimension Sweep & Conformal Calibration -->
+      <section class="section" aria-labelledby="plots-heading">
+        <div class="section-header">
+          <h2 id="plots-heading">Dimension efficiency and conformal calibration</h2>
+          <p>
+            Hyperbolic Fractal reaches exact neighborhood recovery (MAP = 1.000) at dimension <em>d</em> = 3; flat Euclidean requires <em>d</em> = 6. On the right, split conformal prediction calibrates geodesic nonconformity thresholds for finite-sample “not in memory” abstention across <em>α</em> ∈ [0.05, 0.30].
+          </p>
+        </div>
+        <div class="charts-spread">
+          <figure class="plate">
+            <figcaption class="figure-title" style="margin-bottom: 8px;">Figure 2. Mean Average Precision by dimension</figcaption>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch" style="background:#1649a8;"></span>Hyperbolic fractal</span>
+              <span class="legend-item"><span class="swatch" style="background:#64748b;"></span>Flat Euclidean</span>
+            </div>
+            <canvas class="plot-canvas" id="dimChart"></canvas>
+          </figure>
+          <figure class="plate">
+            <figcaption class="figure-title" style="margin-bottom: 8px;">Figure 3. Conformal coverage and OOD rejection</figcaption>
+            <div class="legend-row">
+              <span class="legend-item"><span class="swatch dashed"></span>Nominal 1 − <em>α</em></span>
+              <span class="legend-item"><span class="swatch" style="background:#0f766e;"></span>Empirical coverage</span>
+              <span class="legend-item"><span class="swatch" style="background:#b45309;"></span>OOD rejection</span>
+            </div>
+            <canvas class="plot-canvas" id="conformalChart"></canvas>
+          </figure>
+        </div>
+      </section>
 
-    <section class="grid-2">
-      <div class="card">
-        <h2>Dimension Sweep: MAP vs Dimension d</h2>
-        <p class="desc">Hyperbolic Fractal hits <strong>MAP = 1.000 at d = 3</strong>; flat Euclidean requires <strong>d = 6</strong> (2× dimension).</p>
-        <canvas class="mini-chart" id="dimChart" width="540" height="220"></canvas>
-      </div>
-      <div class="card">
-        <h2>Conformal Abstention Calibration</h2>
-        <p class="desc">Nominal coverage (1 − α) vs empirical in-memory coverage &amp; OOD rejection rate across α ∈ [0.05, 0.30].</p>
-        <canvas class="mini-chart" id="conformalChart" width="540" height="220"></canvas>
-      </div>
-    </section>
+      <!-- Figure 4: Byte-Verified Provenance Ledger -->
+      <section class="section" aria-labelledby="ledger-heading" style="border-bottom: none;">
+        <div class="section-header">
+          <h2 id="ledger-heading">Byte-verified provenance ledger</h2>
+          <p>
+            Compatible with the plain-JSON Irys Stateful Swarms blackboard contract. Each claim stores an immutable byte span and SHA-256 digest; any single-byte modification on disk raises a <code>BlackboardError (ValueError)</code> on write or expansion.
+          </p>
+        </div>
+        <div class="ledger" id="blackboardList"></div>
+      </section>
+    </main>
 
-    <section class="card" style="margin-top: 18px;">
-      <h2>Byte-Verified SHA-256 Stateful Blackboard</h2>
-      <p class="desc">Compatible with Irys Stateful Swarms JSON contract. Any single-byte disk mutation immediately raises <code>BlackboardError (ValueError)</code> (addressing Latent-Space-Reasoning Issue #9).</p>
-      <div id="blackboardList"></div>
-    </section>
-
-    <footer>
-      Built by Pavan Kumar S (Valrend) · MIT License · Reproducible pure-NumPy core · IRYS Presents Prove &amp; Build
+    <footer class="colophon">
+      <span>HyperFractal-Atlas, built by Pavan Kumar S (Valrend) for IRYS Presents Prove &amp; Build</span>
+      <span>MIT License · Pure NumPy core · 14/14 unit tests passing</span>
     </footer>
   </div>
   <script src="./app.js"></script>
