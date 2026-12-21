@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HyperFractal-Atlas — Hyperbolic-Spectral Embeddings & Verified Reasoning</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="badge">IRYS Prove &amp; Build · Intelligence = Geometry</div>
+        <h1>HyperFractal-Atlas</h1>
+        <p class="subtitle">
+          Constant-negative-curvature Poincaré-ball embeddings, discrete Ollivier–Ricci &amp; Gromov δ curvature diagnostics,
+          zero-label spectral Fiedler hierarchy recovery, Split Conformal Prediction abstention, and SHA-256 byte-verified stateful provenance.
+        </p>
+      </div>
+      <div class="header-links">
+        <a class="btn" href="https://github.com/hrlpavan/hyperfractal-atlas" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a class="btn" href="https://github.com/hrlpavan/hyperfractal-atlas/blob/main/PAPER.md" target="_blank" rel="noreferrer">Math Paper</a>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpiStrip"></section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Interactive Poincaré Disk B²_c</h2>
+        <p class="desc">
+          Real orthogonal hyperbolic geodesic arcs (c = 1.0). Switch embedding geometries below, hover nodes for conformal factors, or <strong>click any two nodes</strong> to measure exact Möbius geodesic distance d_c(u, v).
+        </p>
+        <div class="tabs" id="methodTabs"></div>
+        <div class="disk-wrap">
+          <canvas id="poincareCanvas" width="520" height="520"></canvas>
+          <div class="inspector" id="diskInspector">Hover a node or click two nodes to compute exact Poincaré geodesic distance d_c(u, v).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Discrete Curvature Auto-Classifier</h2>
+        <p class="desc">
+          Gromov 4-point δ-hyperbolicity + Ollivier–Ricci curvature κ (via Sinkhorn 1-Wasserstein OT) + Cheeger bound h(G) ≤ √(2λ₂) automatically selects the manifold before training.
+        </p>
+        <div class="topo-grid" id="topoGrid"></div>
+
+        <h2 style="margin-top: 8px;">5-Way Causal Ablation (MAP ↑)</h2>
+        <p class="desc">d = 2, N = 40 (3-ary depth-3 tree), 5 seeds. Exact paired sign-flip p = 0.0625 (5/5 seeds) vs flat &amp; Euclidean fractal.</p>
+        <div class="bar-chart" id="mapBars"></div>
+
+        <h2 style="margin-top: 18px;">Core Manifold Equations</h2>
+        <div class="math-box">
+          d_c(u, v) = (2/√c) · artanh(√c · ‖(-u) ⊕_c v‖)<br/>
+          λ_x^c = 2 / (1 - c‖x‖²),&nbsp;&nbsp; g_R = (λ_x^c)^{-2} g_E<br/>
+          κ(x, y) = 1 - W₁(m_x, m_y) / d(x, y)<br/>
+          P(d_c(Q, anchor) ≤ q̂) ≥ 1 - α&nbsp;&nbsp; (finite-sample conformal)
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>Verified 5-Way Ablation Table (with 95% Bootstrap CIs)</h2>
+      <p class="desc">All metrics generated deterministically by <code>python3 benchmarks/run_benchmarks.py</code> (zero fabricated numbers).</p>
+      <div style="overflow-x:auto;">
+        <table id="ablationTable"></table>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <h2>Dimension Sweep: MAP vs Dimension d</h2>
+        <p class="desc">Hyperbolic Fractal hits <strong>MAP = 1.000 at d = 3</strong>; flat Euclidean requires <strong>d = 6</strong> (2× dimension).</p>
+        <canvas class="mini-chart" id="dimChart" width="540" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Conformal Abstention Calibration</h2>
+        <p class="desc">Nominal coverage (1 − α) vs empirical in-memory coverage &amp; OOD rejection rate across α ∈ [0.05, 0.30].</p>
+        <canvas class="mini-chart" id="conformalChart" width="540" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top: 18px;">
+      <h2>Byte-Verified SHA-256 Stateful Blackboard</h2>
+      <p class="desc">Compatible with Irys Stateful Swarms JSON contract. Any single-byte disk mutation immediately raises <code>BlackboardError (ValueError)</code> (addressing Latent-Space-Reasoning Issue #9).</p>
+      <div id="blackboardList"></div>
+    </section>
+
+    <footer>
+      Built by Pavan Kumar S (Valrend) · MIT License · Reproducible pure-NumPy core · IRYS Presents Prove &amp; Build
+    </footer>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

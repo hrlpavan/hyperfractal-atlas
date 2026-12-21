@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "schema": "hyperfractal-blackboard/v1"
+  },
+  "claims": {
+    "claim_license_header": {
+      "claim_id": "claim_license_header",
+      "topic": "governance",
+      "statement": "Repository is released under the permissive MIT License.",
+      "anchor": {
+        "source_path": "/Users/pavankumars/.gemini/antigravity/scratch/hyperfractal-atlas/LICENSE",
+        "start_byte": 0,
+        "end_byte": 11,
+        "sha256": "abb2896dc3c2a9402f901b88d5035cf0a83d5cf7c17e73642cdf562b0b9d3bc5",
+        "excerpt": "MIT License"
+      },
+      "poincare_coords": [
+        -0.52648,
+        0.16535
+      ],
+      "conformal_p_value": 0.84,
+      "status": "VERIFIED"
+    },
+    "claim_copyright": {
+      "claim_id": "claim_copyright",
+      "topic": "attribution",
+      "statement": "Copyright assigned to Pavan Kumar S (Valrend), 2026.",
+      "anchor": {
+        "source_path": "/Users/pavankumars/.gemini/antigravity/scratch/hyperfractal-atlas/LICENSE",
+        "start_byte": 13,
+        "end_byte": 55,
+        "sha256": "4395a3cf91c111c017989d793653f5c9d6d712074c45c67bd1a80621d1c9995d",
+        "excerpt": "Copyright (c) 2026 Pavan Kumar S (Valrend)"
+      },
+      "poincare_coords": [
+        -0.08104,
+        -0.46699
+      ],
+      "conformal_p_value": 0.91,
+      "status": "VERIFIED"
+    }
+  }
+}
